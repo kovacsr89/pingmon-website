@@ -35,15 +35,15 @@ Both IPv4 and IPv6 monitoring are active. Endpoint availability varies by provid
 
 ```text
 +-----------------------+      WireGuard      +----------------------------+
-|    OpenWrt Router     | ------------------> |         Linux VPS          |
-|  fping (8s intervals)   |    2-min batches    |  Python Ingest + RRDtool   |
+|    OpenWrt Router     | ------------------> |      Pingmon Backend       |
+| fping (8s intervals)  |    2-min batches    |  Python Ingest + RRDtool   |
 +-----------------------+                     +-------------+--------------+
                                                             |
                                                             | Hourly PNG + JSON
                                                             v
-+-----------------------+     R2 Binding      +----------------------------+
++-----------------------+   Pages Functions   +----------------------------+
 |    Web Browser UI     | <------------------ |   Cloudflare Pages & R2    |
-|  (Static + Edge Fn)   |    /charts & /api   |    Zero-egress storage     |
+|  (pingmon.pages.dev)  |    /charts & /api   |    Zero-egress storage     |
 +-----------------------+                     +----------------------------+
 ```
 
