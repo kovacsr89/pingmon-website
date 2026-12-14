@@ -4,7 +4,7 @@ Real-time IPv4 and IPv6 network latency and packet loss dashboard measuring rout
 
 - **Live Dashboard:** [pingmon.pages.dev](https://pingmon.pages.dev)
 - **Backend Repository:** [pingmon-backend](https://github.com/kovacsr89/pingmon-backend)
-- **Openwrt Repository:** [pingmon-openwrt](https://github.com/kovacsr89/pingmon-openwrt)
+- **OpenWrt Repository:** [pingmon-openwrt](https://github.com/kovacsr89/pingmon-openwrt)
 
 ---
 
@@ -36,7 +36,7 @@ Both IPv4 and IPv6 monitoring are active. Endpoint availability varies by provid
 ```text
 +-----------------------+      WireGuard      +----------------------------+
 |    OpenWrt Router     | ------------------> |         Linux VPS          |
-|  fping (10s probes)   |    2-min batches    |  Python Ingest + RRDtool   |
+|  fping (8s intervals)   |    2-min batches    |  Python Ingest + RRDtool   |
 +-----------------------+                     +-------------+--------------+
                                                             |
                                                             | Hourly PNG + JSON
@@ -47,15 +47,17 @@ Both IPv4 and IPv6 monitoring are active. Endpoint availability varies by provid
 +-----------------------+                     +----------------------------+
 ```
 
-1. **Probing (OpenWrt):** `fping` probes ~180 IPv4 and IPv6 endpoints every 10 seconds and pushes 2-minute batches over a WireGuard tunnel.
+1. **Probing (OpenWrt):** `fping` collects 12 samples per endpoint at 8-second intervals in each 2-minute cycle and delivers the batches over WireGuard.
 2. **Aggregation & Rendering (VPS):** A lightweight Python ingest service stores samples in RRDtool databases and renders hourly PNG charts (`_dark.png` / `_light.png`) alongside JSON statistics.
 3. **Edge Delivery (Cloudflare):** Artifacts are uploaded to Cloudflare R2 and served under the same origin via Cloudflare Pages Functions.
+
+Probes run at 8-second intervals, while the 12 results from each 120-second measurement cycle are mapped to consecutive 10-second RRDtool time slots. These timestamps are logical storage slots, not exact ICMP transmission times.
 
 ---
 
 ## Public API & Chart Endpoints
 
-All data artifacts are served directly from Cloudflare R2 via Cloudflare Pages Functions under `https://pingmon.pages.dev`. Datasets are regenerated hourly (`:02` past the hour); the frontend appends an hourly cache-key query parameter (`?t=YYYY-M-D-H`).
+All data artifacts are served directly from Cloudflare R2 via Cloudflare Pages Functions under `https://pingmon.pages.dev`. Datasets are regenerated hourly, with backend processing scheduled to begin at minute `:02` and updated artifacts typically available before minute `:03`; the frontend appends an hourly cache-key query parameter (`?t=YYYY-M-D-H`).
 
 ### 1. Network Directory
 
@@ -176,7 +178,8 @@ Returns the `1553 × 394` px RRDtool PNG graph for the given `{proto}`, `{target
 ├── .gitignore
 ├── LICENSE                     # MIT license
 ├── favicon.ico
-└── index.html                  # Single-page application shell
+├── index.html                  # Single-page application shell
+└── README.md                   # Project documentation
 ```
 
 ---
