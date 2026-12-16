@@ -654,6 +654,9 @@ async function loadStats(statsUrl) {
     if (statsAbortController === controller) {
       statsAbortController = null;
       pendingStatsUrl = null;
+      if (currentView === "measurements") {
+        document.querySelector(".page-footer")?.classList.add("is-ready");
+      }
     }
   }
 }
@@ -925,6 +928,9 @@ async function loadDirectory(forceRefresh = false) {
       }
     } finally {
       directoryPromise = null;
+      if (currentView === "networks") {
+        document.querySelector(".page-footer")?.classList.add("is-ready");
+      }
       if (directoryRefreshPending) {
         directoryRefreshPending = false;
         loadDirectory(true);

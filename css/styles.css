@@ -131,10 +131,6 @@ button {
   padding: 16px 0 24px;
 }
 
-.target-list {
-  min-height: 36px;
-}
-
 /* ==========================================================================
    4. Felső fejléc (Masthead)
    ========================================================================== */
@@ -1116,11 +1112,16 @@ display: inline-flex;
    ========================================================================== */
 
 .page-footer {
+  display: none;
   margin-top: 16px;
   font-size: 0.76rem;
   line-height: 1.45;
   text-align: center;
   color: var(--muted);
+}
+
+.page-footer.is-ready {
+  display: block;
 }
 
 /* ==========================================================================
