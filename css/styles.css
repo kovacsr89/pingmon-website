@@ -1142,6 +1142,10 @@ h1 {
 }
 
 @media (min-width: 1181px) {
+  .summary-fastest {
+    min-width: 260px;
+  }
+
   .period-switcher {
     margin-left: auto;
   }
