@@ -320,7 +320,7 @@ h1 {
 
 .selector-strip {
   display: grid;
-  grid-template-columns: 385px minmax(0, 1fr);
+  grid-template-columns: 415px minmax(0, 1fr);
   border-bottom: 1px solid var(--border);
 }
 
