@@ -252,7 +252,6 @@ function applyTheme(nextTheme, persist = true) {
   const bgColor = currentTheme === "light" ? "#f7f7f5" : "#0a0a0b";
 
   document.documentElement.dataset.theme = currentTheme;
-  document.documentElement.style.backgroundColor = bgColor;
   if (metaThemeColor) metaThemeColor.content = bgColor;
 
   if (themeToggleButton) {
