@@ -1145,6 +1145,10 @@ h1 {
   .period-switcher {
     margin-left: auto;
   }
+
+  #networks-summary-bar {
+    margin-right: auto;
+  }
 }
 
 @media (max-width: 1180px) {
