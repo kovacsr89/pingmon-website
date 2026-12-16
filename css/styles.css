@@ -52,11 +52,11 @@
 
   --accent-brand: #e20074;
   --accent-active: #18181b;
-  --ok: #059669;
-  --warn: #d97706;
+  --ok: #047857;
+  --warn: #92400e;
   --warn-bg: rgba(217, 119, 6, 0.08);
   --warn-bg-hover: rgba(217, 119, 6, 0.14);
-  --danger: #e11d48;
+  --danger: #be123c;
   --danger-bg: rgba(225, 29, 72, 0.08);
   --danger-bg-hover: rgba(225, 29, 72, 0.14);
 
