@@ -74,6 +74,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 html,
 body {
   min-width: 320px;
@@ -84,6 +88,7 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
+
 main {
   display: block;
 }
