@@ -318,10 +318,6 @@ h1 {
    5. Végpontválasztó sáv (Felhő és CDN | Gerinchálózat)
    ========================================================================== */
 
-.regions-list {
-  min-height: 270px;
-}
-
 .selector-strip {
   display: grid;
   grid-template-columns: 385px minmax(0, 1fr);
@@ -432,10 +428,10 @@ h1 {
   gap: 6px 14px;
   padding: 6px 12px;
   font-size: 0.8rem;
+  line-height: 1.25;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: 4px;
-  line-height: 1.25;
 }
 
 .summary-pair {
@@ -612,10 +608,10 @@ h1 {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 11px 16px;
-  border-bottom: 1px solid var(--border);
   min-height: 40px;
+  padding: 11px 16px;
   line-height: 1.25;
+  border-bottom: 1px solid var(--border);
 }
 
 .regions-header h2,
@@ -699,6 +695,10 @@ h1 {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   line-height: 1;
+}
+
+.regions-list {
+  min-height: 270px;
 }
 
 .region-row {
@@ -913,7 +913,7 @@ h1 {
 
 .network-card-asn,
 .network-proto-pill {
-display: inline-flex;
+  display: inline-flex;
   align-items: center;
   height: 20px;
   padding: 0 7px;
@@ -946,7 +946,7 @@ display: inline-flex;
 }
 
 .network-link {
-display: inline-flex;
+  display: inline-flex;
   align-items: center;
   gap: 5px;
   height: 28px;
@@ -1251,13 +1251,16 @@ display: inline-flex;
     white-space: nowrap;
   }
 
-
   .networks-section-wrap .summary-pair {
     display: contents;
   }
 
   .regions-table-head {
     display: none;
+  }
+
+  .regions-list {
+    min-height: 460px;
   }
 
   .region-row {
@@ -1313,10 +1316,6 @@ display: inline-flex;
   .network-column {
     display: contents;
   }
-  
-  .regions-list {
-    min-height: 460px;
-  }
 }
 
 @media (max-width: 600px) {
@@ -1343,6 +1342,10 @@ display: inline-flex;
     padding: 0 9px;
   }
 
+  #networks-summary-bar .summary-pair > .summary-item:last-child {
+    flex-basis: 100%;
+  }
+
   .network-card-header {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1364,10 +1367,6 @@ display: inline-flex;
   .network-target-host {
     grid-column: 1 / span 2;
     grid-row: 2;
-  }
-
-  #networks-summary-bar .summary-pair > .summary-item:last-child {
-    flex-basis: 100%;
   }
 
   .copy-host-button {
