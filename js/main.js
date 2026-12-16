@@ -244,7 +244,7 @@ const summaryNetworkCount = $("summary-network-count");
 const summaryTargetCount = $("summary-target-count");
 const networksUpdatedAtEl = $("networks-updated-at");
 
-const chartImage = el("img", { id: "chart-image", className: "chart-image", width: 1553, height: 394, decoding: "async" });
+const chartImage = $("chart-image");
 chartContainer.append(chartImage);
 
 function applyTheme(nextTheme, persist = true) {

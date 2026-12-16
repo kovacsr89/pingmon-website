@@ -211,7 +211,7 @@ h1 {
   color: var(--muted);
   text-decoration: none;
   border-bottom: 2px solid transparent;
-  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  transition: color 140ms ease, background-color 140ms ease;
 }
 
 .site-nav-link + .site-nav-link {
@@ -232,6 +232,7 @@ h1 {
 .protocol-switcher {
   display: inline-flex;
   align-items: center;
+  min-width: 72px;
   height: 32px;
 }
 
@@ -311,6 +312,10 @@ h1 {
    5. Végpontválasztó sáv (Felhő és CDN | Gerinchálózat)
    ========================================================================== */
 
+.regions-list {
+  min-height: 270px;
+}
+
 .selector-strip {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -345,6 +350,7 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 20px;
+  min-height: 35px;
 }
 
 .target-button {
@@ -361,7 +367,7 @@ h1 {
   border: 0;
   border-bottom: 2px solid transparent;
   cursor: pointer;
-  transition: color 140ms ease, border-color 140ms ease;
+  transition: color 140ms ease;
 }
 
 .target-button:hover {
@@ -476,7 +482,7 @@ h1 {
   border: 0;
   border-bottom: 2px solid transparent;
   cursor: pointer;
-  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  transition: color 140ms ease, background-color 140ms ease;
 }
 
 .period-button + .period-button {

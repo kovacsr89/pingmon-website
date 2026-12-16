@@ -34,6 +34,8 @@
     <script src="js/theme.js"></script>
     <script src="js/main.js" defer></script>
 
+    <link rel="canonical" href="https://pingmon.pages.dev/">
+
     <link rel="stylesheet" href="css/styles.css">
   </head>
 
@@ -163,7 +165,7 @@
               </div>
 
               <div class="period-switcher" role="group" aria-label="Időszak kiválasztása">
-                <button class="period-button" type="button" data-period="1d" aria-pressed="false">
+                <button class="period-button active" type="button" data-period="1d" aria-pressed="true">
                   24 óra
                 </button>
                 <button class="period-button" type="button" data-period="7d" aria-pressed="false">
@@ -181,7 +183,17 @@
               aria-live="polite"
               aria-busy="true"
             >
-              <div id="chart-container"></div>
+              <div id="chart-container">
+                <img
+                    id="chart-image"
+                    class="chart-image"
+                    width="1553"
+                    height="394"
+                    decoding="async"
+                    fetchpriority="high"
+                    alt=""
+                  >
+			  </div>
 
               <div class="state-overlay loading-state" role="status">
                 <div class="spinner" aria-hidden="true"></div>
