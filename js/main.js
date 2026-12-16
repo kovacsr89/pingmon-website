@@ -399,11 +399,14 @@ const refreshAllScrollHints = () => targetListContainers.forEach(scheduleScrollH
 function scrollActiveTargetIntoView(button) {
   const container = button.closest(".target-list");
   if (!container) return;
-  const buttonRect = button.getBoundingClientRect();
-  const containerRect = container.getBoundingClientRect();
-  if (buttonRect.left < containerRect.left || buttonRect.right > containerRect.right) {
-    button.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
-  }
+  window.requestAnimationFrame(() => {
+    if (container.scrollWidth <= container.clientWidth) return;
+    const buttonRect = button.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    if (buttonRect.left < containerRect.left || buttonRect.right > containerRect.right) {
+      button.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+    }
+  });
 }
 
 function updateTableEntityLabels() {

@@ -212,7 +212,7 @@ h1 {
   color: var(--muted);
   text-decoration: none;
   border-bottom: 2px solid transparent;
-  transition: color 140ms ease, background-color 140ms ease;
+  transition: background-color 140ms ease;
 }
 
 .site-nav-link + .site-nav-link {
@@ -258,7 +258,7 @@ h1 {
 
 .protocol-toggle {
   cursor: pointer;
-  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .protocol-toggle svg {
@@ -295,7 +295,7 @@ h1 {
   border: 1px solid var(--border);
   border-radius: 4px;
   cursor: pointer;
-  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .icon-button:hover {
@@ -358,17 +358,18 @@ h1 {
   position: relative;
   display: inline-flex;
   align-items: center;
+  min-height: 35px;
   margin-bottom: -1px;
   padding: 5px 0 11px;
   font-size: 0.91rem;
   font-weight: 500;
+  line-height: 1.2;
   white-space: nowrap;
   color: var(--muted);
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
   cursor: pointer;
-  transition: color 140ms ease;
 }
 
 .target-button:hover {
@@ -483,7 +484,7 @@ h1 {
   border: 0;
   border-bottom: 2px solid transparent;
   cursor: pointer;
-  transition: color 140ms ease, background-color 140ms ease;
+  transition: background-color 140ms ease;
 }
 
 .period-button + .period-button {
@@ -819,7 +820,7 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 180px;
+  min-height: 680px;
   font-size: 0.84rem;
   color: var(--muted);
   background: var(--surface);
@@ -950,7 +951,7 @@ display: inline-flex;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 4px;
-  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .network-link svg {
@@ -976,7 +977,7 @@ display: inline-flex;
   list-style: none;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: background-color 120ms ease;
 }
 
 .network-targets summary:hover {
@@ -1087,7 +1088,7 @@ display: inline-flex;
   border: 1px solid var(--border);
   border-radius: 4px;
   cursor: pointer;
-  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .copy-host-button:hover {
